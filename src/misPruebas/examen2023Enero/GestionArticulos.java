@@ -1,10 +1,9 @@
 package misPruebas.examen2023Enero;
 
-import java.util.ArrayList;
 import java.util.TreeSet;
 import java.util.TreeMap;
 
-public class GestionArticulos2 {
+public class GestionArticulos {
 				// autorID	dispositivosID	palabra			frecuencia de palabra 
 	private TreeMap<String, TreeMap<String, TreeMap<String, Integer>>> datos = new TreeMap<>();
 
@@ -114,7 +113,7 @@ public class GestionArticulos2 {
 	}
 
 	public static void main(String[] args) {
-		GestionArticulos2 gestion = new GestionArticulos2();
+		GestionArticulos gestion = new GestionArticulos();
 		gestion.add("autor01", "articulo01_01", "w01", "w02", "w03");
 		gestion.add("autor02", "articulo02_01", "w01", "w02", "w03");
 		gestion.add("autor03", "articulo03_01", "w03", "w03", "w03");
