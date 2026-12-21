@@ -52,30 +52,23 @@ public class ModificacionGestionEstudiantes {
     public TreeMap<Estudiante, TreeSet<Asignatura>> getAsignaturasAprobadas() {
         TreeMap<Estudiante, TreeSet<Asignatura>> result = new TreeMap<>();
         for(var estudiante : this.datos.entrySet()){
+            if(estudiante.getValue()==null || estudiante.getValue().isEmpty()) continue;
+         TreeSet<Asignatura> estuduateCurr = new TreeSet<>();
 
             for(var asignatura :estudiante.getValue().entrySet()){
-                if(asignatura.getValue()==null) continue;
-                var media=0;
+                if(asignatura.getValue()==null||asignatura.getValue().isEmpty()) continue;
+                 double media=0;
                 for(double nota : asignatura.getValue()){
                     media += nota;
-
                 }
                 media = media/asignatura.getValue().size();
-                if(media>= 5){
-                    var estuduateCurr= result.get(estudiante.getKey());
-
-                    if(estuduateCurr==null)
-                        result.put(estudiante.getKey(), estuduateCurr = new TreeSet<>());
-
-
+                if(media>= 5)
                     estuduateCurr.add(asignatura.getKey());
-
-
-
-
-                }
-
             }
+            if(!estuduateCurr.isEmpty())
+            result.put(estudiante.getKey(), estuduateCurr);
+
+
 
         }
 
