@@ -1,5 +1,8 @@
+package misPruebas.examen2024Enero;
+
+import java.awt.image.AreaAveragingScaleFilter;
 import java.util.ArrayList;
-import
+import misPruebas.auxiliar.*;
 
 public class GestionArticulosPar {
     private final AVLTree<Par<String, AVLTree<Par<String, AVLTree<String>>>>> data;
@@ -40,11 +43,30 @@ public class GestionArticulosPar {
             arbolPalabras.add(palabra);
         }
     }
-
+                            //autor             //articulo          //palabra
  //    private final AVLTree<Par<String, AVLTree<Par<String, AVLTree<String>>>>> data;
     public ArrayList<Par<String, ArrayList<Par<String, ArrayList<String>>>>> converter() {
+        //
         ArrayList<Par<String, ArrayList<Par<String, ArrayList<String>>>>> result = new ArrayList<>();
-        for (var primerNivel : this.data.)
+        for (var autor : this.data){
+            ArrayList<Par<String, ArrayList<String>>>  ArraylistAuxArticulo= new ArrayList<>();
+            for(var articulo : autor.getValue()){
+                ArrayList<String> ArraylistAuxPalabra = new ArrayList<>();
+
+                for(String palabra :articulo.getValue()){
+                    ArraylistAuxPalabra.add(palabra);
+
+
+
+
+                }
+                ArraylistAuxArticulo.add(new Par<>(articulo.getKey(), ArraylistAuxPalabra));
+
+
+
+            }
+            result.add(new Par<>(autor.getKey(), ArraylistAuxArticulo));
+        }
 
 
 

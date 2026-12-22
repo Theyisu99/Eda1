@@ -4,8 +4,6 @@
 
 package misPruebas.auxiliar;
 
-import auxiliar.BinarySearchTree;
-
 import java.util.*;
 
 /**
